@@ -1099,6 +1099,7 @@ html.lenis body {
       (function () {
         function wireContactLink(link) {
           if (!link || !link.matches || !link.matches("a[href]")) return;
+            if (/^https:\/\/x\.com\/GogoiSpondon\/?$/.test(link.href)) { var xNode = Array.from(link.querySelectorAll("p,span")).find(function (node) { return node.textContent.trim(); }); if (xNode) xNode.textContent = "X"; else link.textContent = "X"; return; }
             var text = (link.innerText || link.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
             if (text === "log in") {
               var textNode = Array.from(link.querySelectorAll("p,span")).find(function (node) { return (node.textContent || "").trim().toLowerCase() === "log in"; });
@@ -1269,7 +1270,7 @@ html.lenis body {
   document.querySelectorAll('.framer-jr29dw').forEach(function(duration){var number=duration.previousElementSibling;if(number&&!number.hasAttribute('data-duration-counter-fixed')){number.setAttribute('data-duration-counter-fixed','true');number.setAttribute('aria-hidden','true');number.style.display='none'}});
   var tools=Array.from(document.querySelectorAll('p')).find(function(p){return p.textContent.trim()==='Integrates seamlessly with your existing tools'});
   if(tools&&tools.parentElement&&!tools.parentElement.querySelector('.singularity-tool-list')){var row=document.createElement('div');row.className='singularity-tool-list';['Claude','ChatGPT','Notion','Slack'].forEach(function(name){var item=document.createElement('span');item.textContent=name;row.appendChild(item)});tools.parentElement.appendChild(row)}
-  if(!document.getElementById('singularity-footer-contact')){var footer=document.createElement('section');footer.id='singularity-footer-contact';footer.setAttribute('aria-label','Contact information');footer.innerHTML='<div><strong>Contact:</strong> <a href="mailto:'+email+'">'+email+'</a></div><div><strong>Address:</strong> 4th floor, TIDF, Research Park, IIT-G, Assam: 781039</div>';document.body.appendChild(footer)}
+  var contact=document.getElementById("singularity-footer-contact");if(!contact){contact=document.createElement("section");contact.id="singularity-footer-contact";contact.setAttribute("aria-label","Contact information");contact.innerHTML='<div><strong>Contact:</strong> <a href="mailto:'+email+'">'+email+'</a></div><div><strong>Address:</strong> 4th floor, TIDF, Research Park, IIT-G, Assam: 781039</div>'}var footers=Array.from(document.querySelectorAll("footer")).filter(function(el){return el.getClientRects().length>0});var destination=footers[0]||document.querySelector("[data-framer-name*=Footer]")||document.body;if(contact.parentElement!==destination)destination.appendChild(contact);
  }
  update();new MutationObserver(update).observe(document.documentElement,{childList:true,subtree:true});
 })();
