@@ -11,7 +11,7 @@ Vercel is the only deployment target for this project. Keep the existing Vercel 
 - Build output directory: `dist`
 - Production branch: `main`
 
-Vite uses `site/` as its source root and copies `site/public/` to `dist/`. The build contains the existing homepage, `/contact`, local Framer assets, `robots.txt`, and `sitemap.xml`. The root `api/contact.js` deploys as a Vercel serverless function at `POST /api/contact`. `vercel.json` maps only `/contact` and `/contact/` to the contact page entry; it does not add a broad SPA fallback, so `/api/contact` remains a function route and unknown paths remain 404s.
+Vite uses `site/` as its source root and copies `site/public/` to `dist/`. The build contains the homepage, local Framer assets, `robots.txt`, and `sitemap.xml`. The root `api/contact.js` deploys as a Vercel serverless function at `POST /api/contact`. `vercel.json` does not add frontend rewrites, so `/api/contact` remains a function route and unknown paths remain 404s.
 
 ## Existing project and domain
 

@@ -12,15 +12,6 @@ export default defineConfig({
   plugins: [react(), {
     name: "local-contact-function",
     configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        if (req.url === "/contact" || req.url?.startsWith("/contact?")) {
-          _res.statusCode = 302
-          _res.setHeader("Location", `/contact/${req.url.slice("/contact".length)}`)
-          _res.end()
-          return
-        }
-        next()
-      })
       server.middlewares.use("/api/contact", async (req, res) => {
         if (req.method !== "POST") {
           req.headers.host = req.headers.host || "localhost"
@@ -57,7 +48,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL("./site/index.html", import.meta.url)),
-        contact: fileURLToPath(new URL("./site/contact/index.html", import.meta.url)),
       },
     },
   },
