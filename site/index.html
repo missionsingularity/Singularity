@@ -1261,17 +1261,14 @@ html.lenis body {
       })();
     </script>
 <style id="singularity-update-styles">
-main section:is([data-framer-name="Pricing"],[data-framer-name="Industries"],[data-framer-name="FAQs"],[data-framer-name="Testimonial"]) {
-  content-visibility:auto;
-  contain-intrinsic-block-size:auto 800px;
-}
+
 @media (min-width:810px) { nav.framer-PB0OG { padding-left:16px!important; padding-right:16px!important; } }
 [data-framer-name="Singularity wordmark"] { cursor:pointer; }
 .framer-sQzho .framer-2m0cuu{width:35px!important}
 .framer-121qwnv p{font-size:16px!important}
 .framer-1pma0fr-container:has(+ .framer-jr29dw){display:none!important}
-.singularity-tool-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.singularity-tool-list span{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(0,0,0,.16);border-radius:999px;font-size:13px;line-height:1.2;font-weight:500}
+.singularity-tool-list{display:flex;align-items:center;justify-content:center;gap:24px;margin:18px auto 0}
+.singularity-tool-list img{display:block;width:29px;height:29px;object-fit:contain}
 #singularity-footer-contact{box-sizing:border-box;width:100%;margin-top:28px;padding:22px 0 4px;border-top:1px solid rgba(255,255,255,.16);background:transparent;color:white;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;font-family:inherit;font-size:14px;line-height:1.6}
 .singularity-footer-contact-item{min-width:0;display:flex;flex-direction:column;gap:5px}
 .singularity-footer-contact-label{margin:0;color:rgba(255,255,255,.64);font-size:11px;font-weight:600;letter-spacing:.09em;line-height:1.4;text-transform:uppercase}
@@ -1291,7 +1288,12 @@ main section:is([data-framer-name="Pricing"],[data-framer-name="Industries"],[da
   });
   document.querySelectorAll('nav a[href="https://x.com/GogoiSpondon"]').forEach(function(a){if(a.textContent.trim()!=='X')a.textContent='X'});
   var tools=document.querySelector(".framer-yj05r1 p");
-  if(tools&&tools.parentElement&&!tools.parentElement.querySelector('.singularity-tool-list')){var row=document.createElement('div');row.className='singularity-tool-list';['Claude','ChatGPT','Notion','Slack'].forEach(function(name){var item=document.createElement('span');item.textContent=name;row.appendChild(item)});tools.parentElement.appendChild(row)}
+  if(tools&&tools.parentElement&&!tools.parentElement.querySelector('.singularity-tool-list')){var row=document.createElement('div');row.className='singularity-tool-list';for(const [name,file] of Object.entries({Claude:'claude',ChatGPT:'openai',Notion:'notion',Slack:'slack'})){
+    const icon=new Image(29,29);
+    icon.alt=icon.title=name;
+    icon.src='/assets/brand/'+file+'.svg';
+    row.appendChild(icon);
+  }tools.parentElement.appendChild(row)}
   var contact=document.getElementById("singularity-footer-contact");if(!contact){contact=document.createElement("section");contact.id="singularity-footer-contact";contact.setAttribute("aria-label","Contact information");contact.innerHTML='<div class="singularity-footer-contact-item"><p class="singularity-footer-contact-label">Contact</p><p class="singularity-footer-contact-value"><a href="mailto:'+email+'">'+email+'</a></p></div><div class="singularity-footer-contact-item"><p class="singularity-footer-contact-label">Address</p><address class="singularity-footer-contact-value">4th floor, TIDF, Research Park, IIT-G, Assam: 781039</address></div>'}var footers=Array.from(document.querySelectorAll("footer")).filter(function(el){return el.getClientRects().length>0});var footer=footers[0]||document.querySelector("[data-framer-name*=Footer]");var destination=footer&&(footer.querySelector("[data-framer-name=Container]")||footer)||document.body;if(contact.parentElement!==destination)destination.appendChild(contact);
  }
  const targets='nav,footer,.framer-yj05r1,.framer-sqdtll';
