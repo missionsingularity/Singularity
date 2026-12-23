@@ -1,1 +1,10 @@
-{}
+{
+  "headers": [
+    {
+      "source": "/assets/framerusercontent.com/:path*.:ext(woff2|woff|png|jpg|jpeg|webp|avif|svg|mp4)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
+      ]
+    }
+  ]
+}
