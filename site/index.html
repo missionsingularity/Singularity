@@ -1254,9 +1254,14 @@ html.lenis body {
 [data-framer-name="IIT-Guwahati badge"] p { font-size:16px!important; }
 .singularity-tool-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .singularity-tool-list span{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(0,0,0,.16);border-radius:999px;font-size:13px;line-height:1.2;font-weight:500}
-#singularity-footer-contact{background:#090909;color:#fff;padding:24px max(6vw,24px) 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:14px/1.6 inherit}
-#singularity-footer-contact a{color:inherit;text-decoration:none}
-@media(max-width:600px){#singularity-footer-contact{flex-direction:column;gap:8px;padding:22px 24px}}
+#singularity-footer-contact{box-sizing:border-box;width:100%;margin-top:28px;padding:22px 0 4px;border-top:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;font-family:inherit;font-size:14px;line-height:1.6}
+.singularity-footer-contact-item{min-width:0;display:flex;flex-direction:column;gap:5px}
+.singularity-footer-contact-label{margin:0;color:rgba(255,255,255,.64);font-size:11px;font-weight:600;letter-spacing:.09em;line-height:1.4;text-transform:uppercase}
+.singularity-footer-contact-value{margin:0;color:inherit;font-size:14px;font-style:normal;line-height:1.6;overflow-wrap:anywhere}
+#singularity-footer-contact a{color:inherit;text-decoration:none;text-underline-offset:3px}
+#singularity-footer-contact a:hover,#singularity-footer-contact a:focus-visible{text-decoration:underline}
+#singularity-footer-contact a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+@media(max-width:600px){#singularity-footer-contact{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px;padding-top:18px}}
 </style>
 <script id="singularity-final-updates">
 (function(){
@@ -1271,7 +1276,7 @@ html.lenis body {
   document.querySelectorAll('.framer-jr29dw').forEach(function(duration){var number=duration.previousElementSibling;if(number&&!number.hasAttribute('data-duration-counter-fixed')){number.setAttribute('data-duration-counter-fixed','true');number.setAttribute('aria-hidden','true');number.style.display='none'}});
   var tools=Array.from(document.querySelectorAll('p')).find(function(p){return p.textContent.trim()==='Integrates seamlessly with your existing tools'});
   if(tools&&tools.parentElement&&!tools.parentElement.querySelector('.singularity-tool-list')){var row=document.createElement('div');row.className='singularity-tool-list';['Claude','ChatGPT','Notion','Slack'].forEach(function(name){var item=document.createElement('span');item.textContent=name;row.appendChild(item)});tools.parentElement.appendChild(row)}
-  var contact=document.getElementById("singularity-footer-contact");if(!contact){contact=document.createElement("section");contact.id="singularity-footer-contact";contact.setAttribute("aria-label","Contact information");contact.innerHTML='<div><strong>Contact:</strong> <a href="mailto:'+email+'">'+email+'</a></div><div><strong>Address:</strong> 4th floor, TIDF, Research Park, IIT-G, Assam: 781039</div>'}var footers=Array.from(document.querySelectorAll("footer")).filter(function(el){return el.getClientRects().length>0});var destination=footers[0]||document.querySelector("[data-framer-name*=Footer]")||document.body;if(contact.parentElement!==destination)destination.appendChild(contact);
+  var contact=document.getElementById("singularity-footer-contact");if(!contact){contact=document.createElement("section");contact.id="singularity-footer-contact";contact.setAttribute("aria-label","Contact information");contact.innerHTML='<div class="singularity-footer-contact-item"><p class="singularity-footer-contact-label">Contact</p><p class="singularity-footer-contact-value"><a href="mailto:'+email+'">'+email+'</a></p></div><div class="singularity-footer-contact-item"><p class="singularity-footer-contact-label">Address</p><address class="singularity-footer-contact-value">4th floor, TIDF, Research Park, IIT-G, Assam: 781039</address></div>'}var footers=Array.from(document.querySelectorAll("footer")).filter(function(el){return el.getClientRects().length>0});var footer=footers[0]||document.querySelector("[data-framer-name*=Footer]");var destination=footer&&(footer.querySelector("[data-framer-name=Container]")||footer)||document.body;if(contact.parentElement!==destination)destination.appendChild(contact);
  }
  update();new MutationObserver(update).observe(document.documentElement,{childList:true,subtree:true});
 })();
