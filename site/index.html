@@ -1099,12 +1099,13 @@ html.lenis body {
       (function () {
         function wireContactLink(link) {
           if (!link || !link.matches || !link.matches("a[href]")) return;
-            if (/^https:\/\/x\.com\/GogoiSpondon\/?$/.test(link.href)) { var xNode = Array.from(link.querySelectorAll("p,span")).find(function (node) { return node.textContent.trim(); }); if (xNode) xNode.textContent = "X"; else link.textContent = "X"; return; }
+            if (link.href === "https://x.com/GogoiSpondon") return;
             var text = (link.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
             if (text === "log in") {
               var textNode = Array.from(link.querySelectorAll("p,span")).find(function (node) { return (node.textContent || "").trim().toLowerCase() === "log in"; });
               if (textNode) textNode.textContent = "X"; else link.textContent = "X";
               link.setAttribute("href", "https://x.com/GogoiSpondon");
+              link.setAttribute("aria-label", "Visit the founder on X");
               link.setAttribute("target", "_blank");
               link.setAttribute("rel", "noopener noreferrer");
               link.removeAttribute("aria-disabled");
@@ -1261,6 +1262,9 @@ html.lenis body {
       })();
     </script>
 <style id="singularity-update-styles">
+nav a[href="https://x.com/GogoiSpondon"]{display:flex!important;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0!important;font-size:0}
+nav a[href="https://x.com/GogoiSpondon"]>*{display:none!important}
+nav a[href="https://x.com/GogoiSpondon"]::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("/assets/brand/x.svg")}
 
 @media (min-width:810px) { nav.framer-PB0OG { padding-left:16px!important; padding-right:16px!important; } }
 [data-framer-name="Singularity wordmark"] { cursor:pointer; }
@@ -1286,7 +1290,6 @@ html.lenis body {
    var nav=wordmark.closest('nav'),logo=nav&&nav.querySelector('[data-framer-name="Company logo"]');
    if(logo&&!wordmark.querySelector('a')){var a=document.createElement('a');a.href=logo.getAttribute('href')||'/';a.setAttribute('aria-label','Singularity home');a.style.color='inherit';a.style.textDecoration='none';while(wordmark.firstChild)a.appendChild(wordmark.firstChild);wordmark.appendChild(a)}
   });
-  document.querySelectorAll('nav a[href="https://x.com/GogoiSpondon"]').forEach(function(a){if(a.textContent.trim()!=='X')a.textContent='X'});
   var tools=document.querySelector(".framer-yj05r1 p");
   if(tools&&tools.parentElement&&!tools.parentElement.querySelector('.singularity-tool-list')){var row=document.createElement('div');row.className='singularity-tool-list';for(const [name,file] of Object.entries({Claude:'claude',ChatGPT:'openai',Notion:'notion',Slack:'slack'})){
     const icon=new Image(29,29);
